@@ -1,0 +1,14 @@
+class Solution {
+public:
+    int search(vector<int>& nums, int target) {
+        int lo = 0;
+        int hi = nums.size()-1;
+        while (lo <= hi) {
+            int mid = (lo + hi) / 2; // there is a safer way for this
+            if (nums[mid] < target) lo = mid+1;
+            else if (nums[mid] > target) hi = mid - 1;
+            else return mid;
+        }
+        return -1;
+    }
+};
